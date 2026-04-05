@@ -1,0 +1,121 @@
+<div class="container py-5" style="max-width: 680px">
+  <h2 class="fw-bold mb-4">Add New Course</h2>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <form
+    (ngSubmit)="onSubmit()"
+    #courseForm="ngForm"
+    class="card shadow-sm border p-4"
+  >
+    <!-- Title -->
+    <div class="mb-3">
+      <label class="form-label fw-medium">Course Title</label>
+      <input
+        type="text"
+        name="title"
+        [(ngModel)]="newCourse.title"
+        required
+        class="form-control"
+        placeholder="Enter course title"
+      />
+    </div>
+
+    <!-- Instructor -->
+    <div class="mb-3">
+      <label class="form-label fw-medium">Instructor Name</label>
+      <input
+        type="text"
+        name="instructor"
+        [(ngModel)]="newCourse.instructor"
+        required
+        class="form-control"
+        placeholder="Instructor name"
+      />
+    </div>
+
+    <div class="row g-3 mb-3">
+      <!-- Price -->
+      <div class="col-md-6">
+        <label class="form-label fw-medium">Price ($)</label>
+        <input
+          type="number"
+          name="price"
+          [(ngModel)]="newCourse.price"
+          required
+          min="0"
+          class="form-control"
+          placeholder="0"
+        />
+      </div>
+
+      <!-- Seats -->
+      <div class="col-md-6">
+        <label class="form-label fw-medium">Available Seats</label>
+        <input
+          type="number"
+          name="seats"
+          [(ngModel)]="newCourse.seats"
+          required
+          min="0"
+          class="form-control"
+          placeholder="0"
+        />
+      </div>
+    </div>
+
+    <!-- Category -->
+    <div class="mb-3">
+      <label class="form-label fw-medium">Category</label>
+      <select
+        name="categoryId"
+        [(ngModel)]="newCourse.categoryId"
+        required
+        class="form-select"
+      >
+        @for (cat of categories; track cat.id) {
+          <option [value]="cat.id">{{ cat.name }}</option>
+        }
+      </select>
+    </div>
+
+    <!-- Image URL -->
+    <div class="mb-4">
+      <label class="form-label fw-medium">Image URL</label>
+      <input
+        type="text"
+        name="imgUrl"
+        [(ngModel)]="newCourse.imgUrl"
+        required
+        class="form-control"
+        placeholder="https://example.com/image.jpg"
+      />
+      <!-- Preview -->
+      <div *ngIf="newCourse.imgUrl" class="mt-2">
+        <img
+          [src]="newCourse.imgUrl"
+          alt="Preview"
+          class="rounded"
+          style="height: 100px; object-fit: cover"
+          onerror="this.style.display='none'"
+        />
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="d-flex gap-2">
+      <button
+        type="submit"
+        [disabled]="courseForm.invalid || submitting"
+        class="btn btn-primary"
+      >
+        <span
+          *ngIf="submitting"
+          class="spinner-border spinner-border-sm me-1"
+        ></span>
+        {{ submitting ? 'Saving...' : 'Save Course' }}
+      </button>
+      <a routerLink="/courses" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
